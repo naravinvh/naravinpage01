@@ -1,6 +1,8 @@
 from flask import Flask
-from flask import render_template
+from flask import render_template, redirect, url_for
 from flask import request
+
+from datetime import datetime
 
 app = Flask(__name__)
 
@@ -18,9 +20,11 @@ news_items = {
 
 @app.route('/')
 def index():
+    name = 'Somchai'
+    time = datetime.now()
     return render_template('index.html', 
-                           name='Ninee', 
-                           time='time',
+                           name=name, 
+                           time=time,
                            news_items=news_items.values())
 
 @app.route('/news/<id>/')
@@ -44,5 +48,4 @@ def create_news_item():
     item = new_news_item(request.form['title'],
                          request.form['body'])
     news_items[item['id']] = item
-    return ''
-
+    return redirect(url_for('index'))
